@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0a0a0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>WAVV</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -16,7 +16,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 a{color:inherit;text-decoration:none}
 input{font-family:inherit}
 
-/* App shell */
 #app{height:100%;display:flex;flex-direction:column}
 .pages{flex:1;overflow:hidden;position:relative}
 .page{position:absolute;inset:0;overflow-y:auto;padding:20px 16px;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 16px);display:none;animation:fadeIn .25s ease}
@@ -24,13 +23,11 @@ input{font-family:inherit}
 .page.has-mini{padding-bottom:calc(var(--nav-h) + var(--safe-b) + var(--mini-h) + 16px)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* Bottom nav */
 nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);background:rgba(10,10,15,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);display:flex;z-index:100}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:none;color:var(--text2);font-size:10px;cursor:pointer;transition:.2s}
 nav button.active{color:var(--accent2)}
 nav button svg{width:24px;height:24px}
 
-/* Mini player */
 #mini-player{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b));left:8px;right:8px;height:var(--mini-h);background:var(--surface2);border-radius:14px;display:none;align-items:center;padding:0 12px;gap:12px;z-index:99;cursor:pointer;box-shadow:0 -4px 20px rgba(0,0,0,.4);transition:transform .3s}
 #mini-player.show{display:flex}
 #mini-player .mini-thumb{width:44px;height:44px;border-radius:8px;background:var(--surface);overflow:hidden;flex-shrink:0}
@@ -40,7 +37,6 @@ nav button svg{width:24px;height:24px}
 #mini-player .mini-info span{font-size:11px;color:var(--text2)}
 #mini-player .mini-btn{width:36px;height:36px;border-radius:50%;border:none;background:var(--gradient);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* Now Playing */
 #page-playing{background:var(--bg);padding-top:0!important}
 .player-header{display:flex;align-items:center;justify-content:space-between;padding:16px}
 .player-header button{background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
@@ -53,7 +49,6 @@ nav button svg{width:24px;height:24px}
 .player-actions button{background:var(--surface2);border:none;color:var(--text);padding:10px 18px;border-radius:40px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
 .player-actions button:active{transform:scale(.95)}
 
-/* Cards */
 .section-title{font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .card-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .card-row::-webkit-scrollbar{display:none}
@@ -66,7 +61,6 @@ nav button svg{width:24px;height:24px}
 .card h4{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .meta{font-size:11px;color:var(--text2);margin-top:2px}
 
-/* Search results as list */
 .result-list{display:flex;flex-direction:column;gap:12px}
 .result-item{display:flex;gap:12px;cursor:pointer;padding:8px;border-radius:var(--radius);transition:.2s}
 .result-item:active{background:var(--surface2);transform:scale(.98)}
@@ -77,24 +71,20 @@ nav button svg{width:24px;height:24px}
 .result-item .info .meta{font-size:12px;color:var(--text2);margin-top:4px}
 .result-item .add-btn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:none;color:var(--text2);font-size:18px;cursor:pointer;flex-shrink:0;align-self:center;display:flex;align-items:center;justify-content:center}
 
-/* Search */
 .search-wrap{position:relative;margin-bottom:20px}
 .search-wrap input{width:100%;height:48px;background:var(--surface2);border:1px solid rgba(255,255,255,.06);border-radius:40px;padding:0 48px 0 20px;color:var(--text);font-size:15px;outline:none;transition:.2s}
 .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,.2)}
 .search-wrap button{position:absolute;right:4px;top:4px;width:40px;height:40px;border-radius:50%;border:none;background:var(--gradient);color:#fff;font-size:18px;cursor:pointer}
 
-/* Hero */
 .hero{background:var(--gradient);border-radius:20px;padding:32px 24px;margin-bottom:28px;position:relative;overflow:hidden}
 .hero::after{content:'';position:absolute;top:-50%;right:-30%;width:200px;height:200px;background:rgba(255,255,255,.08);border-radius:50%}
 .hero .logo{font-size:36px;font-weight:900;letter-spacing:2px;margin-bottom:4px}
 .hero .tagline{font-size:14px;opacity:.85}
 
-/* Genre chips */
 .genre-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .genre-chip{padding:10px 20px;border-radius:40px;background:var(--surface2);font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:1px solid transparent}
 .genre-chip:active{transform:scale(.95);border-color:var(--accent)}
 
-/* Library */
 .playlist-card{background:var(--surface2);border-radius:var(--radius);padding:16px;margin-bottom:12px;cursor:pointer;transition:.2s}
 .playlist-card:active{transform:scale(.98)}
 .playlist-card h3{font-size:16px;font-weight:700;margin-bottom:4px}
@@ -102,7 +92,6 @@ nav button svg{width:24px;height:24px}
 .create-playlist-btn{width:100%;padding:16px;border-radius:var(--radius);border:2px dashed rgba(255,255,255,.1);background:none;color:var(--text2);font-size:14px;cursor:pointer;transition:.2s;margin-bottom:12px}
 .create-playlist-btn:active{border-color:var(--accent);color:var(--accent)}
 
-/* Playlist modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .modal-overlay.show{display:flex}
 .modal{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:500px;padding:24px;padding-bottom:calc(24px + var(--safe-b));animation:slideUp .3s ease}
@@ -116,17 +105,14 @@ nav button svg{width:24px;height:24px}
 .modal .playlist-option{padding:12px;border-radius:10px;background:var(--surface2);margin-bottom:8px;cursor:pointer;font-size:14px;transition:.15s}
 .modal .playlist-option:active{background:var(--accent)}
 
-/* Loader */
 .loader{display:flex;justify-content:center;padding:40px}
 .loader::after{content:'';width:32px;height:32px;border:3px solid var(--surface2);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* Empty state */
 .empty{text-align:center;padding:60px 20px;color:var(--text2)}
 .empty .icon{font-size:48px;margin-bottom:12px}
 .empty p{font-size:14px}
 
-/* Playlist detail view */
 .playlist-detail{display:none}
 .playlist-detail.active{display:block}
 .playlist-detail .back-btn{background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;margin-bottom:16px}
@@ -141,25 +127,21 @@ nav button svg{width:24px;height:24px}
         <div class="logo">🌊 WAVV</div>
         <div class="tagline">Ride the wave</div>
       </div>
-
       <div class="genre-row">
         <div class="genre-chip" onclick="searchGenre('pop music')">🎤 Pop</div>
         <div class="genre-chip" onclick="searchGenre('hip hop')">🎧 Hip Hop</div>
         <div class="genre-chip" onclick="searchGenre('electronic music')">⚡ Electronic</div>
-        <div class="genre-chip" onclick="searchGenre('r&b')">💜 R&B</div>
+        <div class="genre-chip" onclick="searchGenre('r&amp;b')">💜 R&amp;B</div>
         <div class="genre-chip" onclick="searchGenre('rock music')">🎸 Rock</div>
         <div class="genre-chip" onclick="searchGenre('latin music')">💃 Latin</div>
         <div class="genre-chip" onclick="searchGenre('indie music')">🌙 Indie</div>
         <div class="genre-chip" onclick="searchGenre('jazz')">🎷 Jazz</div>
       </div>
-
       <div class="section-title">🔥 Trending Now</div>
       <div class="card-row" id="trending-row"></div>
-
       <div style="height:24px"></div>
       <div class="section-title">🎵 New Releases</div>
       <div class="card-row" id="new-row"></div>
-
       <div style="height:24px"></div>
       <div class="section-title">🌊 Chill Vibes</div>
       <div class="card-row" id="chill-row"></div>
@@ -262,32 +244,69 @@ let currentTrack = null;
 let ytPlayer = null;
 let isPlaying = false;
 
-// ---- INVIDIOUS API (no key needed) ----
-const INVIDIOUS = 'https://vid.puffyan.us';
-const INVIDIOUS_FALLBACKS = ['https://invidious.nerdvpn.de','https://inv.nadeko.net','https://invidious.privacyredirect.com'];
-let apiBase = INVIDIOUS;
+// ---- TRACK REGISTRY (avoids inline JSON) ----
+const trackRegistry = {};
+let trackIdCounter = 0;
 
-async function invFetch(path) {
-  for (const base of [apiBase, ...INVIDIOUS_FALLBACKS]) {
+function registerTrack(track) {
+  // Check if already registered
+  for (const key in trackRegistry) {
+    if (trackRegistry[key].id === track.id) return key;
+  }
+  const regId = 't' + (trackIdCounter++);
+  trackRegistry[regId] = track;
+  return regId;
+}
+
+function getTrack(regId) {
+  return trackRegistry[regId] || null;
+}
+
+// ---- PIPED API (multiple fallbacks) ----
+const PIPED_INSTANCES = [
+  'https://pipedapi.kavin.rocks',
+  'https://api.piped.privacydev.net',
+  'https://pipedapi.in.projectsegfau.lt',
+  'https://pipedapi.adminforge.de',
+  'https://piped-api.lunar.icu'
+];
+let pipedIndex = 0;
+
+async function pipedFetch(path) {
+  const tried = new Set();
+  for (let i = 0; i < PIPED_INSTANCES.length; i++) {
+    const idx = (pipedIndex + i) % PIPED_INSTANCES.length;
+    const base = PIPED_INSTANCES[idx];
+    if (tried.has(base)) continue;
+    tried.add(base);
     try {
-      const r = await fetch(base + path);
-      if (r.ok) { apiBase = base; return r.json(); }
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      const r = await fetch(base + path, { signal: controller.signal });
+      clearTimeout(timeout);
+      if (r.ok) {
+        pipedIndex = idx; // remember working instance
+        return await r.json();
+      }
     } catch(e) {}
   }
   return null;
 }
 
 async function searchYT(q) {
-  const data = await invFetch(`/api/v1/search?q=${encodeURIComponent(q)}&type=video`);
-  if (!data) return [];
-  return data.filter(v => v.type === 'video').map(v => ({
-    id: v.videoId,
-    title: v.title,
-    channel: v.author,
-    thumb: v.videoThumbnails?.[4]?.url || v.videoThumbnails?.[0]?.url || '',
-    views: formatViews(v.viewCount),
-    duration: formatDur(v.lengthSeconds)
-  }));
+  const data = await pipedFetch('/search?q=' + encodeURIComponent(q) + '&filter=videos');
+  if (!data || !data.items) return [];
+  return data.items.filter(v => v.url && v.url.includes('/watch')).slice(0, 20).map(v => {
+    const videoId = v.url.replace('/watch?v=', '');
+    return {
+      id: videoId,
+      title: v.title || 'Untitled',
+      channel: v.uploaderName || v.uploaderUrl || '',
+      thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + videoId + '/mqdefault.jpg'),
+      views: formatViews(v.views),
+      duration: formatDur(v.duration)
+    };
+  });
 }
 
 function formatViews(n) {
@@ -297,7 +316,7 @@ function formatViews(n) {
   return n + ' views';
 }
 function formatDur(s) {
-  if (!s) return '';
+  if (!s || s < 0) return '';
   const m = Math.floor(s/60), sec = s%60;
   return m + ':' + String(sec).padStart(2,'0');
 }
@@ -309,7 +328,18 @@ function loadYTAPI() {
   s.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(s);
 }
-window.onYouTubeIframeAPIReady = () => {};
+window.onYouTubeIframeAPIReady = function(){};
+
+function playTrackById(regId) {
+  const track = getTrack(regId);
+  if (track) playVideo(track);
+}
+
+function addTrackById(regId, evt) {
+  if (evt) evt.stopPropagation();
+  const track = getTrack(regId);
+  if (track) { currentTrack = track; showAddToPlaylist(); }
+}
 
 function playVideo(track) {
   currentTrack = track;
@@ -321,11 +351,10 @@ function playVideo(track) {
   const thumbUrl = track.thumb.startsWith('//') ? 'https:' + track.thumb : track.thumb;
   document.getElementById('mini-thumb-img').src = thumbUrl;
 
-  // Show mini player on non-playing pages
   document.getElementById('mini-player').classList.add('show');
-  document.querySelectorAll('.page').forEach(p => p.classList.add('has-mini'));
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.add('has-mini'); });
 
-  if (ytPlayer) {
+  if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
     ytPlayer.loadVideoById(track.id);
   } else if (window.YT && window.YT.Player) {
     ytPlayer = new YT.Player('yt-player', {
@@ -333,15 +362,15 @@ function playVideo(track) {
       videoId: track.id,
       playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onStateChange: e => {
+        onStateChange: function(e) {
           isPlaying = e.data === YT.PlayerState.PLAYING;
           document.querySelector('.mini-btn').textContent = isPlaying ? '⏸' : '▶';
         }
       }
     });
   } else {
-    // Fallback: plain iframe
-    document.getElementById('yt-player').innerHTML = `<iframe src="https://www.youtube.com/embed/${track.id}?autoplay=1&playsinline=1" allow="autoplay;encrypted-media" allowfullscreen style="width:100%;height:100%;border:none"></iframe>`;
+    document.getElementById('yt-player').innerHTML =
+      '<iframe src="https://www.youtube.com/embed/' + track.id + '?autoplay=1&playsinline=1" allow="autoplay;encrypted-media" allowfullscreen style="width:100%;height:100%;border:none"></iframe>';
   }
   isPlaying = true;
   navigate('playing');
@@ -355,9 +384,9 @@ function togglePlay() {
 // ---- NAVIGATION ----
 function navigate(page) {
   currentPage = page;
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.getElementById('page-' + page).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.page === page); });
   if (page === 'library') renderPlaylists();
 }
 
@@ -372,19 +401,18 @@ async function doSearch() {
     container.innerHTML = '<div class="empty"><div class="icon">🔍</div><p>No results found. Try another search.</p></div>';
     return;
   }
-  container.innerHTML = results.map(r => `
-    <div class="result-item" onclick='playVideo(${JSON.stringify(r).replace(/'/g,"&#39;")})'>
-      <div class="thumb"><img src="${r.thumb.startsWith('//')?'https:'+r.thumb:r.thumb}" loading="lazy" alt=""></div>
-      <div class="info">
-        <h4>${esc(r.title)}</h4>
-        <div class="meta">${esc(r.channel)} · ${r.views}</div>
-      </div>
-      <button class="add-btn" onclick="event.stopPropagation();currentTrack=${JSON.stringify(r).replace(/'/g,"&#39;")};showAddToPlaylist()">＋</button>
-    </div>
-  `).join('');
+  container.innerHTML = '<div class="result-list">' + results.map(function(r) {
+    const regId = registerTrack(r);
+    const thumbSrc = r.thumb.startsWith('//') ? 'https:' + r.thumb : r.thumb;
+    return '<div class="result-item" onclick="playTrackById(\'' + regId + '\')">' +
+      '<div class="thumb"><img src="' + esc(thumbSrc) + '" loading="lazy" alt=""></div>' +
+      '<div class="info"><h4>' + esc(r.title) + '</h4><div class="meta">' + esc(r.channel) + ' · ' + esc(r.views) + '</div></div>' +
+      '<button class="add-btn" onclick="addTrackById(\'' + regId + '\',event)">＋</button>' +
+      '</div>';
+  }).join('') + '</div>';
 }
 
-document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+document.getElementById('search-input').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSearch(); });
 
 function searchGenre(g) {
   navigate('search');
@@ -400,19 +428,22 @@ async function loadHome() {
 }
 
 async function loadFeed(q, containerId) {
-  const el = document.getElementById(containerId);
+  var el = document.getElementById(containerId);
   el.innerHTML = '<div class="loader"></div>';
-  const results = await searchYT(q);
-  el.innerHTML = results.slice(0,10).map(r => `
-    <div class="card" onclick='playVideo(${JSON.stringify(r).replace(/'/g,"&#39;")})'>
-      <div class="thumb">
-        <img src="${r.thumb.startsWith('//')?'https:'+r.thumb:r.thumb}" loading="lazy" alt="">
-        <div class="play-overlay">▶</div>
-      </div>
-      <h4>${esc(r.title)}</h4>
-      <div class="meta">${esc(r.channel)}</div>
-    </div>
-  `).join('');
+  var results = await searchYT(q);
+  if (!results.length) {
+    el.innerHTML = '<div class="empty"><p>Could not load. Tap a genre to search!</p></div>';
+    return;
+  }
+  el.innerHTML = results.slice(0,10).map(function(r) {
+    var regId = registerTrack(r);
+    var thumbSrc = r.thumb.startsWith('//') ? 'https:' + r.thumb : r.thumb;
+    return '<div class="card" onclick="playTrackById(\'' + regId + '\')">' +
+      '<div class="thumb"><img src="' + esc(thumbSrc) + '" loading="lazy" alt=""><div class="play-overlay">▶</div></div>' +
+      '<h4>' + esc(r.title) + '</h4>' +
+      '<div class="meta">' + esc(r.channel) + '</div>' +
+      '</div>';
+  }).join('');
 }
 
 // ---- PLAYLISTS (localStorage) ----
@@ -422,10 +453,10 @@ function savePlaylists(p) { localStorage.setItem('wavv_playlists', JSON.stringif
 function showCreatePlaylist() { document.getElementById('modal-create').classList.add('show'); document.getElementById('new-playlist-name').focus(); }
 
 function createPlaylist() {
-  const name = document.getElementById('new-playlist-name').value.trim();
+  var name = document.getElementById('new-playlist-name').value.trim();
   if (!name) return;
-  const pl = getPlaylists();
-  pl.push({ id: Date.now(), name, tracks: [] });
+  var pl = getPlaylists();
+  pl.push({ id: Date.now(), name: name, tracks: [] });
   savePlaylists(pl);
   document.getElementById('new-playlist-name').value = '';
   closeModals();
@@ -434,66 +465,67 @@ function createPlaylist() {
 
 function showAddToPlaylist() {
   if (!currentTrack) return;
-  const pl = getPlaylists();
-  const opts = document.getElementById('playlist-options');
+  var pl = getPlaylists();
+  var opts = document.getElementById('playlist-options');
   if (!pl.length) {
     opts.innerHTML = '<p style="color:var(--text2);font-size:14px">No playlists yet. Create one first!</p>';
   } else {
-    opts.innerHTML = pl.map(p => `<div class="playlist-option" onclick="addToPlaylist(${p.id})">${esc(p.name)} (${p.tracks.length} tracks)</div>`).join('');
+    opts.innerHTML = pl.map(function(p) {
+      return '<div class="playlist-option" onclick="addToPlaylist(' + p.id + ')">' + esc(p.name) + ' (' + p.tracks.length + ' tracks)</div>';
+    }).join('');
   }
   document.getElementById('modal-add').classList.add('show');
 }
 
 function addToPlaylist(plId) {
-  const pl = getPlaylists();
-  const p = pl.find(x => x.id === plId);
-  if (p && currentTrack && !p.tracks.find(t => t.id === currentTrack.id)) {
-    p.tracks.push(currentTrack);
+  var pl = getPlaylists();
+  var p = pl.find(function(x){ return x.id === plId; });
+  if (p && currentTrack && !p.tracks.find(function(t){ return t.id === currentTrack.id; })) {
+    p.tracks.push({id: currentTrack.id, title: currentTrack.title, channel: currentTrack.channel, thumb: currentTrack.thumb});
     savePlaylists(pl);
   }
   closeModals();
 }
 
 function renderPlaylists() {
-  const pl = getPlaylists();
-  const el = document.getElementById('playlists-list');
+  var pl = getPlaylists();
+  var el = document.getElementById('playlists-list');
   if (!pl.length) {
     el.innerHTML = '<div class="empty"><div class="icon">📚</div><p>No playlists yet.<br>Create one to save your favorites!</p></div>';
     return;
   }
-  el.innerHTML = pl.map(p => `
-    <div class="playlist-card" onclick="viewPlaylist(${p.id})">
-      <h3>${esc(p.name)}</h3>
-      <span>${p.tracks.length} track${p.tracks.length===1?'':'s'}</span>
-    </div>
-  `).join('');
+  el.innerHTML = pl.map(function(p) {
+    return '<div class="playlist-card" onclick="viewPlaylist(' + p.id + ')"><h3>' + esc(p.name) + '</h3><span>' + p.tracks.length + ' track' + (p.tracks.length===1?'':'s') + '</span></div>';
+  }).join('');
 }
 
 function viewPlaylist(plId) {
-  const pl = getPlaylists();
-  const p = pl.find(x => x.id === plId);
+  var pl = getPlaylists();
+  var p = pl.find(function(x){ return x.id === plId; });
   if (!p) return;
-  const det = document.getElementById('playlist-detail-view');
+  var det = document.getElementById('playlist-detail-view');
   document.getElementById('playlists-list').style.display = 'none';
   document.querySelector('.create-playlist-btn').style.display = 'none';
   det.classList.add('active');
-  det.innerHTML = `
-    <button class="back-btn" onclick="closePlaylistDetail()">← Back</button>
-    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">${esc(p.name)}</h2>
-    <p style="color:var(--text2);font-size:13px;margin-bottom:16px">${p.tracks.length} tracks</p>
-    <div class="result-list">
-      ${p.tracks.length ? p.tracks.map(r => `
-        <div class="result-item" onclick='playVideo(${JSON.stringify(r).replace(/'/g,"&#39;")})'>
-          <div class="thumb"><img src="${(r.thumb||'').startsWith('//')?'https:'+r.thumb:r.thumb}" loading="lazy" alt=""></div>
-          <div class="info">
-            <h4>${esc(r.title)}</h4>
-            <div class="meta">${esc(r.channel)}</div>
-          </div>
-        </div>
-      `).join('') : '<div class="empty"><p>No tracks yet. Search and add some!</p></div>'}
-    </div>
-    <button style="margin-top:20px;padding:12px;width:100%;border-radius:10px;border:1px solid #f44;background:none;color:#f44;font-size:14px;cursor:pointer" onclick="deletePlaylist(${p.id})">Delete Playlist</button>
-  `;
+
+  var tracksHtml = '';
+  if (p.tracks.length) {
+    tracksHtml = p.tracks.map(function(r) {
+      var regId = registerTrack(r);
+      var thumbSrc = (r.thumb||'').startsWith('//') ? 'https:' + r.thumb : (r.thumb||'');
+      return '<div class="result-item" onclick="playTrackById(\'' + regId + '\')">' +
+        '<div class="thumb"><img src="' + esc(thumbSrc) + '" loading="lazy" alt=""></div>' +
+        '<div class="info"><h4>' + esc(r.title) + '</h4><div class="meta">' + esc(r.channel) + '</div></div></div>';
+    }).join('');
+  } else {
+    tracksHtml = '<div class="empty"><p>No tracks yet. Search and add some!</p></div>';
+  }
+
+  det.innerHTML = '<button class="back-btn" onclick="closePlaylistDetail()">← Back</button>' +
+    '<h2 style="font-size:22px;font-weight:800;margin-bottom:4px">' + esc(p.name) + '</h2>' +
+    '<p style="color:var(--text2);font-size:13px;margin-bottom:16px">' + p.tracks.length + ' tracks</p>' +
+    '<div class="result-list">' + tracksHtml + '</div>' +
+    '<button style="margin-top:20px;padding:12px;width:100%;border-radius:10px;border:1px solid #f44;background:none;color:#f44;font-size:14px;cursor:pointer" onclick="deletePlaylist(' + p.id + ')">Delete Playlist</button>';
 }
 
 function closePlaylistDetail() {
@@ -503,28 +535,28 @@ function closePlaylistDetail() {
 }
 
 function deletePlaylist(id) {
-  savePlaylists(getPlaylists().filter(p => p.id !== id));
+  savePlaylists(getPlaylists().filter(function(p){ return p.id !== id; }));
   closePlaylistDetail();
   renderPlaylists();
 }
 
-function closeModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show')); }
+function closeModals() { document.querySelectorAll('.modal-overlay').forEach(function(m){ m.classList.remove('show'); }); }
 
 function shareTrack() {
   if (!currentTrack) return;
-  const url = 'https://youtube.com/watch?v=' + currentTrack.id;
-  if (navigator.share) navigator.share({ title: currentTrack.title, url });
-  else navigator.clipboard.writeText(url).then(() => alert('Link copied!'));
+  var url = 'https://youtube.com/watch?v=' + currentTrack.id;
+  if (navigator.share) navigator.share({ title: currentTrack.title, url: url });
+  else navigator.clipboard.writeText(url).then(function(){ alert('Link copied!'); });
 }
 
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function esc(s) { if (!s) return ''; var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
 // ---- INIT ----
 loadYTAPI();
 loadHome();
 
-// Service worker
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+// Service worker (relative path for GitHub Pages compatibility)
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
 </script>
 </body>
 </html>
